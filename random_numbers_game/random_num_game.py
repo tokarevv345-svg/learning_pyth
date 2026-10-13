@@ -52,6 +52,7 @@ def num_check():
         print(f"загаданное число: {current}")
     else:
         print(red + "! ВЫ НЕ УГАДАЛИ ЧИСЛО !" + end)
+        #все работает, ругается интерпритатор 
         if a < current:
             print("~ загаданное число больше ~")
         if a > current:
@@ -64,5 +65,5 @@ while a != current:
     num_check()
 
 print("список ваших попыток: ")
-print(list)
+print(*list)
 print(f"ваше кол-во попыток: {att_times}")
