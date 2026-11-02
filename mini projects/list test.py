@@ -17,7 +17,9 @@ while True:
         list.append(input())
         num += 1
 print('ваш список:')
+i = 1
 for all in list:
-    print(all)
+    print(f"№{i}", all)
+    i += 1
 
 
