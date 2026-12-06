@@ -1119,16 +1119,16 @@
 # более 156 Кбайт памяти. Определите минимально возможную длину
 # серийного номера. В ответе запишите только целое число.
     
-from math import *
-n = 10 + 26 + 8164
-i = ceil(log2(n))
-count = 835
-total_kb = 156
-total_bait = total_kb * 1024
-for k in range(1,10000000):
-    v = k*i
-    v_bait = ceil(v/8)
-    if v_bait * count > total_bait:
-        ans = k
-        break
-print(ans)
+# from math import *
+# n = 10 + 26 + 8164
+# i = ceil(log2(n))
+# count = 835
+# total_kb = 156
+# total_bait = total_kb * 1024
+# for k in range(1,10000000):
+#     v = k*i
+#     v_bait = ceil(v/8)
+#     if v_bait * count > total_bait:
+#         ans = k
+#         break
+# print(ans)
