@@ -362,21 +362,109 @@
 #                 print(*p)
   
 
-count = []
+# count = []
+# from itertools import permutations, product
+
+# def f(x,y,w,z):
+#     return (not (not (x <= (not w))) and z )   and (not (w <= z)) and (x <= (not z))
+
+# for a, b, c, d, e in product([0,1], repeat=5):
+#     table = (
+#         (1,0,a,0,1),
+#         (1,0,b,c,0),
+#         (d,1,e,1,0),
+#     )
+#     if len(table) == len(set(table)):
+#         for p in permutations('xywz'):
+#             if all(f(**dict(zip(p, line))) == line[-1] for line in table):
+#                 count.append(p)
+
+# print(len(set(count)))
+
+
+# from itertools import permutations, product
+
+# def f(x,y,w,z):
+#     return w and not((x <= y) <= (y == z))
+
+# for a,b,c,d,e in product([0,1], repeat=5):
+#     table = (
+#         (a,0,1,0,1),
+#         (0,b,c,0,1),
+#         (d,1,1,e,1),
+#     )
+#     if len(table) == len(set(table)):
+#         for p in permutations('xywz'):
+#             if all(f(**dict(zip(p, line))) == line[-1] for line in table):
+#                 print(*p)
+
+
+
+
+# from itertools import permutations, product
+
+# def f(x,y,w,z):
+#     return (x <= (y<=z)) and (y <= (z == (not w))) 
+
+# for a,b,c,d,e,g in product([0,1], repeat=6):
+#     table = (
+#         (a,b,c,0,0),
+#         (d,0,e,0,0),
+#         (0,0,g,0,0),
+#     )
+#     if len(table) == len(set(table)):
+#         for p in permutations('xywz'):
+#             if all(f(**dict(zip(p,line))) == line[-1] for line in table):
+#                 print(*p)
+
+# --------------------------------------------------------------------------------------
+
+# from itertools import permutations, product
+
+# def f(x,y,w,z):
+#     return (z<=w) and y and (not x)
+# for a,b,c,d,e in product([0,1], repeat=5):
+#     table = (
+#         (0,1,a,0,1),
+#         (b,0,c,d,1),
+#         (0,1,1,e,0),
+#     )
+#     if len(table) == len(set(table)):
+#         for p in permutations('xywz'):
+#             if all(f(**dict(zip(p,line))) == line[-1] for line in table):
+#                 print(*p)
+
+# --------------------------------------------------------------------------------------------------------------
+
+# from itertools import permutations, product
+
+# def f(x,y,w,z):
+#     return z<=(x==(w<=y))
+
+# for a,b,c,d,e in product([0,1], repeat=5):
+#     table = (
+#         (a,1,1,0,1),
+#         (b,c,0,d,0),
+#         (0,e,1,0,0),
+#     )
+#     if len(table) == len(set(table)):
+#         for p in permutations('xywz'):
+#             if all(f(**dict(zip(p,line))) == line[-1] for line in table):
+#                 print(*p)
+
+# -----------------------------------------------------------------------------------------------------------------
+
 from itertools import permutations, product
 
 def f(x,y,w,z):
-    return (not (not (x <= (not w))) and z )   and (not (w <= z)) and (x <= (not z))
-
-for a, b, c, d, e in product([0,1], repeat=5):
+    return ((x<=w) or y and (not z)) and ((y <= (not z)) or x and (not w))
+for a,b,c,d,e in product([0,1], repeat=5):
     table = (
-        (1,0,a,0,1),
-        (1,0,b,c,0),
-        (d,1,e,1,0),
+        (a,0,0,b,0),
+        (c,0,d,0,0),
+        (0,0,0,e,0),
     )
     if len(table) == len(set(table)):
         for p in permutations('xywz'):
-            if all(f(**dict(zip(p, line))) == line[-1] for line in table):
-                count.append(p)
-
-print(len(set(count)))
+            if all(f(**dict(zip(p,line))) == line[-1] for line in table):
+                print(*p)
